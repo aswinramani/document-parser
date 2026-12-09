@@ -1,0 +1,6 @@
+model,cv_pr_auc_mean,cv_pr_auc_sd,oof_pr_auc_pooled,threshold
+logistic_regression,0.0423,0.0032,0.0411,0.6637
+decision_tree,0.0511,0.004,0.0514,0.8581
+random_forest,0.0617,0.0052,0.0591,0.7539
+svm_rbf,0.0462,0.0049,0.0446,1.0266
+ann_pytorch,0.0497,0.005,0.046,0.7615

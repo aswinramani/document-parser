@@ -1,0 +1,171 @@
+model,version,bin,mean_predicted,observed_rate,n
+logistic_regression,raw score,1,0.08585,0.00033,3065
+logistic_regression,raw score,2,0.12126,0.00065,3065
+logistic_regression,raw score,3,0.15507,0.00163,3065
+logistic_regression,raw score,4,0.19473,0.00392,3065
+logistic_regression,raw score,5,0.23079,0.00294,3064
+logistic_regression,raw score,6,0.29111,0.00294,3064
+logistic_regression,raw score,7,0.38336,0.00914,3064
+logistic_regression,raw score,8,0.5155,0.02089,3064
+logistic_regression,raw score,9,0.69289,0.04602,3064
+logistic_regression,raw score,10,0.85781,0.03819,3064
+logistic_regression,Platt,1,0.00269,0.00065,3065
+logistic_regression,Platt,2,0.00349,0.00033,3065
+logistic_regression,Platt,3,0.00423,0.00196,3065
+logistic_regression,Platt,4,0.00509,0.00359,3065
+logistic_regression,Platt,5,0.00589,0.00294,3064
+logistic_regression,Platt,6,0.00727,0.00326,3064
+logistic_regression,Platt,7,0.00961,0.00849,3064
+logistic_regression,Platt,8,0.01384,0.02154,3064
+logistic_regression,Platt,9,0.02298,0.04602,3064
+logistic_regression,Platt,10,0.05164,0.03786,3064
+logistic_regression,isotonic,1,0.00002,0.00065,3065
+logistic_regression,isotonic,2,0.00078,0.00131,3065
+logistic_regression,isotonic,3,0.00157,0.00163,3065
+logistic_regression,isotonic,4,0.00249,0.00424,3065
+logistic_regression,isotonic,5,0.00299,0.00163,3064
+logistic_regression,isotonic,6,0.00397,0.00359,3064
+logistic_regression,isotonic,7,0.00917,0.00881,3064
+logistic_regression,isotonic,8,0.02129,0.02056,3064
+logistic_regression,isotonic,9,0.04054,0.04569,3064
+logistic_regression,isotonic,10,0.04373,0.03851,3064
+decision_tree,raw score,1,0.00791,0.00359,3065
+decision_tree,raw score,2,0.01723,0.00033,3065
+decision_tree,raw score,3,0.03102,0.00065,3065
+decision_tree,raw score,4,0.09434,0.00326,3065
+decision_tree,raw score,5,0.12443,0.00228,3064
+decision_tree,raw score,6,0.1673,0.00424,3064
+decision_tree,raw score,7,0.33977,0.00653,3064
+decision_tree,raw score,8,0.49963,0.01142,3064
+decision_tree,raw score,9,0.72973,0.03329,3064
+decision_tree,raw score,10,0.84147,0.06103,3064
+decision_tree,Platt,1,0.00052,0.00359,3065
+decision_tree,Platt,2,0.00103,0.00033,3065
+decision_tree,Platt,3,0.0016,0.00065,3065
+decision_tree,Platt,4,0.00345,0.00228,3065
+decision_tree,Platt,5,0.00439,0.00392,3064
+decision_tree,Platt,6,0.00554,0.00359,3064
+decision_tree,Platt,7,0.01044,0.00685,3064
+decision_tree,Platt,8,0.0169,0.01142,3064
+decision_tree,Platt,9,0.03189,0.03296,3064
+decision_tree,Platt,10,0.05085,0.06103,3064
+decision_tree,isotonic,1,0.00141,0.00228,3065
+decision_tree,isotonic,2,0.0015,0.00163,3065
+decision_tree,isotonic,3,0.00165,0.00065,3065
+decision_tree,isotonic,4,0.00231,0.00294,3065
+decision_tree,isotonic,5,0.00293,0.00326,3064
+decision_tree,isotonic,6,0.00425,0.00457,3064
+decision_tree,isotonic,7,0.00603,0.00653,3064
+decision_tree,isotonic,8,0.01154,0.01175,3064
+decision_tree,isotonic,9,0.03129,0.03362,3064
+decision_tree,isotonic,10,0.06381,0.0594,3064
+random_forest,raw score,1,0.00979,0.00033,3065
+random_forest,raw score,2,0.02842,0.00033,3065
+random_forest,raw score,3,0.05883,0.00196,3065
+random_forest,raw score,4,0.08791,0.00228,3065
+random_forest,raw score,5,0.11305,0.00228,3064
+random_forest,raw score,6,0.14804,0.00424,3064
+random_forest,raw score,7,0.22337,0.0049,3064
+random_forest,raw score,8,0.36415,0.01371,3064
+random_forest,raw score,9,0.56208,0.03329,3064
+random_forest,raw score,10,0.76414,0.06332,3064
+random_forest,Platt,1,0.00031,0.00033,3065
+random_forest,Platt,2,0.00085,0.00033,3065
+random_forest,Platt,3,0.0017,0.00196,3065
+random_forest,Platt,4,0.00253,0.00228,3065
+random_forest,Platt,5,0.00327,0.00228,3064
+random_forest,Platt,6,0.00434,0.00424,3064
+random_forest,Platt,7,0.0069,0.00457,3064
+random_forest,Platt,8,0.01302,0.01403,3064
+random_forest,Platt,9,0.02705,0.03296,3064
+random_forest,Platt,10,0.066,0.06364,3064
+random_forest,isotonic,1,0.0,0.00033,3065
+random_forest,isotonic,2,0.00059,0.00098,3065
+random_forest,isotonic,3,0.00145,0.00196,3065
+random_forest,isotonic,4,0.002,0.00294,3065
+random_forest,isotonic,5,0.00254,0.00196,3064
+random_forest,isotonic,6,0.00331,0.00392,3064
+random_forest,isotonic,7,0.00501,0.00359,3064
+random_forest,isotonic,8,0.01405,0.01697,3064
+random_forest,isotonic,9,0.03374,0.03166,3064
+random_forest,isotonic,10,0.06386,0.06234,3064
+svm_rbf,Platt,1,0.00203,0.00228,3065
+svm_rbf,Platt,2,0.00282,0.00098,3065
+svm_rbf,Platt,3,0.0031,0.00131,3065
+svm_rbf,Platt,4,0.00335,0.00163,3065
+svm_rbf,Platt,5,0.00369,0.00163,3064
+svm_rbf,Platt,6,0.00438,0.00294,3064
+svm_rbf,Platt,7,0.00621,0.00881,3064
+svm_rbf,Platt,8,0.01254,0.01664,3064
+svm_rbf,Platt,9,0.03088,0.04145,3064
+svm_rbf,Platt,10,0.05757,0.04896,3064
+svm_rbf,isotonic,1,0.00103,0.00261,3065
+svm_rbf,isotonic,2,0.00123,0.00163,3065
+svm_rbf,isotonic,3,0.00129,0.00196,3065
+svm_rbf,isotonic,4,0.00134,0.00131,3065
+svm_rbf,isotonic,5,0.00174,0.00033,3064
+svm_rbf,isotonic,6,0.00322,0.00457,3064
+svm_rbf,isotonic,7,0.0069,0.00816,3064
+svm_rbf,isotonic,8,0.01785,0.0186,3064
+svm_rbf,isotonic,9,0.03982,0.03819,3064
+svm_rbf,isotonic,10,0.05214,0.04928,3064
+gradient_boosting,raw score,1,0.01474,0.00033,3065
+gradient_boosting,raw score,2,0.03448,0.00033,3065
+gradient_boosting,raw score,3,0.05897,0.00131,3065
+gradient_boosting,raw score,4,0.09963,0.00163,3065
+gradient_boosting,raw score,5,0.14513,0.00392,3064
+gradient_boosting,raw score,6,0.19858,0.00228,3064
+gradient_boosting,raw score,7,0.30559,0.00718,3064
+gradient_boosting,raw score,8,0.49996,0.01305,3064
+gradient_boosting,raw score,9,0.68611,0.0297,3064
+gradient_boosting,raw score,10,0.80583,0.06691,3064
+gradient_boosting,Platt,1,0.00019,0.00033,3065
+gradient_boosting,Platt,2,0.00048,0.00033,3065
+gradient_boosting,Platt,3,0.00086,0.00131,3065
+gradient_boosting,Platt,4,0.00153,0.00131,3065
+gradient_boosting,Platt,5,0.00238,0.00457,3064
+gradient_boosting,Platt,6,0.00353,0.00228,3064
+gradient_boosting,Platt,7,0.00641,0.00751,3064
+gradient_boosting,Platt,8,0.01528,0.01175,3064
+gradient_boosting,Platt,9,0.03283,0.03068,3064
+gradient_boosting,Platt,10,0.06285,0.06658,3064
+gradient_boosting,isotonic,1,0.00012,0.00065,3065
+gradient_boosting,isotonic,2,0.00027,0.00065,3065
+gradient_boosting,isotonic,3,0.00069,0.00065,3065
+gradient_boosting,isotonic,4,0.0016,0.00196,3065
+gradient_boosting,isotonic,5,0.003,0.00359,3064
+gradient_boosting,isotonic,6,0.00366,0.00261,3064
+gradient_boosting,isotonic,7,0.00609,0.00783,3064
+gradient_boosting,isotonic,8,0.01292,0.01305,3064
+gradient_boosting,isotonic,9,0.0308,0.0297,3064
+gradient_boosting,isotonic,10,0.06824,0.06593,3064
+ann_pytorch,raw score,1,0.01472,0.0,3065
+ann_pytorch,raw score,2,0.0287,0.00065,3065
+ann_pytorch,raw score,3,0.04681,0.00131,3065
+ann_pytorch,raw score,4,0.07635,0.00196,3065
+ann_pytorch,raw score,5,0.13051,0.00163,3064
+ann_pytorch,raw score,6,0.21513,0.00359,3064
+ann_pytorch,raw score,7,0.34566,0.00914,3064
+ann_pytorch,raw score,8,0.56333,0.01762,3064
+ann_pytorch,raw score,9,0.74688,0.03264,3064
+ann_pytorch,raw score,10,0.83323,0.05809,3064
+ann_pytorch,Platt,1,0.00031,0.0,3065
+ann_pytorch,Platt,2,0.00059,0.00065,3065
+ann_pytorch,Platt,3,0.00092,0.00131,3065
+ann_pytorch,Platt,4,0.00147,0.00228,3065
+ann_pytorch,Platt,5,0.00251,0.00131,3064
+ann_pytorch,Platt,6,0.00429,0.00359,3064
+ann_pytorch,Platt,7,0.00774,0.00849,3064
+ann_pytorch,Platt,8,0.01746,0.01828,3064
+ann_pytorch,Platt,9,0.03501,0.03231,3064
+ann_pytorch,Platt,10,0.0561,0.05842,3064
+ann_pytorch,isotonic,1,0.0,0.0,3065
+ann_pytorch,isotonic,2,0.00047,0.00131,3065
+ann_pytorch,isotonic,3,0.00099,0.00098,3065
+ann_pytorch,isotonic,4,0.00127,0.00326,3065
+ann_pytorch,isotonic,5,0.00243,0.00163,3064
+ann_pytorch,isotonic,6,0.00332,0.00294,3064
+ann_pytorch,isotonic,7,0.00811,0.00783,3064
+ann_pytorch,isotonic,8,0.01884,0.01926,3064
+ann_pytorch,isotonic,9,0.03252,0.03231,3064
+ann_pytorch,isotonic,10,0.05854,0.05711,3064

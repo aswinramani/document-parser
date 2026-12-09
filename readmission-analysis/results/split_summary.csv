@@ -1,0 +1,4 @@
+split,patients,admissions,readmissions,rate
+train,10436,17478,228,0.013
+val,2610,4453,60,0.0135
+test,3262,5393,80,0.0148

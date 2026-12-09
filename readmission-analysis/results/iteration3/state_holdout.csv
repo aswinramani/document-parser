@@ -1,0 +1,49 @@
+held_out_state,model,evaluated_on,admissions,readmissions,roc_auc,pr_auc
+California,logistic_regression,seen states (20% of patients),27309,322,0.8078,0.0375
+California,logistic_regression,held-out state,17118,223,0.8139,0.0489
+California,random_forest,seen states (20% of patients),27309,322,0.844,0.057
+California,random_forest,held-out state,17118,223,0.8437,0.0656
+California,ann_pytorch,seen states (20% of patients),27309,322,0.8355,0.045
+California,ann_pytorch,held-out state,17118,223,0.8381,0.0516
+Florida,logistic_regression,seen states (20% of patients),26322,304,0.8116,0.0377
+Florida,logistic_regression,held-out state,21085,286,0.7987,0.0375
+Florida,random_forest,seen states (20% of patients),26322,304,0.8561,0.0572
+Florida,random_forest,held-out state,21085,286,0.8458,0.0617
+Florida,ann_pytorch,seen states (20% of patients),26322,304,0.838,0.0437
+Florida,ann_pytorch,held-out state,21085,286,0.8232,0.0494
+Georgia,logistic_regression,seen states (20% of patients),27005,355,0.8124,0.0398
+Georgia,logistic_regression,held-out state,18168,216,0.8185,0.0403
+Georgia,random_forest,seen states (20% of patients),27005,355,0.8471,0.064
+Georgia,random_forest,held-out state,18168,216,0.8508,0.0721
+Georgia,ann_pytorch,seen states (20% of patients),27005,355,0.8332,0.0525
+Georgia,ann_pytorch,held-out state,18168,216,0.8511,0.0686
+Maryland,logistic_regression,seen states (20% of patients),27286,337,0.8137,0.039
+Maryland,logistic_regression,held-out state,17039,215,0.8092,0.0385
+Maryland,random_forest,seen states (20% of patients),27286,337,0.8528,0.0619
+Maryland,random_forest,held-out state,17039,215,0.8525,0.0652
+Maryland,ann_pytorch,seen states (20% of patients),27286,337,0.8459,0.0497
+Maryland,ann_pytorch,held-out state,17039,215,0.8518,0.0604
+Massachusetts,logistic_regression,seen states (20% of patients),25164,324,0.8207,0.0436
+Massachusetts,logistic_regression,held-out state,27324,368,0.8146,0.0462
+Massachusetts,random_forest,seen states (20% of patients),25164,324,0.8528,0.0623
+Massachusetts,random_forest,held-out state,27324,368,0.8495,0.0592
+Massachusetts,ann_pytorch,seen states (20% of patients),25164,324,0.8427,0.0555
+Massachusetts,ann_pytorch,held-out state,27324,368,0.8347,0.051
+New York,logistic_regression,seen states (20% of patients),26848,336,0.8306,0.0464
+New York,logistic_regression,held-out state,18535,248,0.8121,0.0428
+New York,random_forest,seen states (20% of patients),26848,336,0.8626,0.0643
+New York,random_forest,held-out state,18535,248,0.8549,0.0648
+New York,ann_pytorch,seen states (20% of patients),26848,336,0.8459,0.051
+New York,ann_pytorch,held-out state,18535,248,0.8423,0.0553
+Texas,logistic_regression,seen states (20% of patients),27319,338,0.8011,0.0399
+Texas,logistic_regression,held-out state,16361,154,0.833,0.0317
+Texas,random_forest,seen states (20% of patients),27319,338,0.8411,0.0636
+Texas,random_forest,held-out state,16361,154,0.8786,0.0828
+Texas,ann_pytorch,seen states (20% of patients),27319,338,0.8263,0.0454
+Texas,ann_pytorch,held-out state,16361,154,0.8612,0.0457
+Washington,logistic_regression,seen states (20% of patients),26907,360,0.8275,0.0443
+Washington,logistic_regression,held-out state,17225,226,0.8057,0.0408
+Washington,random_forest,seen states (20% of patients),26907,360,0.8638,0.0768
+Washington,random_forest,held-out state,17225,226,0.8391,0.0555
+Washington,ann_pytorch,seen states (20% of patients),26907,360,0.8528,0.0558
+Washington,ann_pytorch,held-out state,17225,226,0.8214,0.0491
