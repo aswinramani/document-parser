@@ -25,11 +25,14 @@ src/utils/           data model structs
 src/fhir/            FHIR R4: types (datatypes, condition), shared mapping helpers (mapping), Problems conversion (problems, not written yet)
 mcp-server/          separate workspace crate: exposes the parser to agents as MCP tools over stdio
 .mcp.json            registers the MCP server with Claude Code (build the binary first)
+.claude/agents/      review agents (rust-reviewer, fhir-mapping-verifier, ml-pipeline-reviewer, report-fact-checker, originality-checker); all read-only
+.claude/commands/    /check runs the definition of done (settings.local.json is personal and not committed)
 tests/problems/      integration tests for the parser
 tests/fhir/          integration tests for the FHIR types and mapping helpers
 sample-documents/    C-CDA fixtures; fhir/ holds expected FHIR JSON
 benches/ examples/   Criterion benchmark; soak, trace and profile drivers
 scripts/             Python sample generator
+readmission-analysis/  Python (Polars, scikit-learn, PyTorch): capstone readmission analysis on Synthea CSVs from ../capstone-data; not part of the Rust workspace
 .github/workflows/   CI
 ```
 
