@@ -9,4 +9,7 @@ scripts/__pycache__/**
 # Env
 .env
 
+# Personal Claude Code settings (agents and commands under .claude/ are committed)
+.claude/settings.local.json
+
 bindings/
