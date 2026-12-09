@@ -1,0 +1,2 @@
+model,threshold,precision,recall,f1,roc_auc,pr_auc
+logistic_regression,0.6978,0.0583,0.575,0.1059,0.8239,0.0604

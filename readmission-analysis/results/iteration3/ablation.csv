@@ -1,0 +1,19 @@
+model,features,n_features,val_roc_auc,val_pr_auc
+logistic_regression,all features,37,0.8203,0.0439
+logistic_regression,without demographics,26,0.8114,0.0428
+logistic_regression,only demographics,11,0.7772,0.0317
+logistic_regression,without history,33,0.8197,0.0441
+logistic_regression,only history,4,0.6349,0.0191
+logistic_regression,without stay,36,0.8191,0.0433
+logistic_regression,only stay,1,0.5636,0.0148
+logistic_regression,without conditions,16,0.7791,0.0321
+logistic_regression,only conditions,21,0.8121,0.0422
+random_forest,all features,37,0.8471,0.0553
+random_forest,without demographics,26,0.8389,0.0524
+random_forest,only demographics,11,0.7651,0.0311
+random_forest,without history,33,0.8463,0.0571
+random_forest,only history,4,0.6336,0.0301
+random_forest,without stay,36,0.8259,0.0437
+random_forest,only stay,1,0.5761,0.0166
+random_forest,without conditions,16,0.798,0.0411
+random_forest,only conditions,21,0.8163,0.0453

@@ -1,0 +1,32 @@
+{
+  "decision_tree": {
+    "max_depth": 8,
+    "min_samples_leaf": 81,
+    "ccp_alpha": 0.00018994639663194593
+  },
+  "random_forest": {
+    "n_estimators": 300,
+    "max_depth": 10,
+    "min_samples_leaf": 24,
+    "max_features": 0.5
+  },
+  "svm_rbf": {
+    "C": 78.26066956273888,
+    "gamma": 0.009110270887681031
+  },
+  "gradient_boosting": {
+    "learning_rate": 0.03517409793079286,
+    "max_iter": 150,
+    "max_depth": 8,
+    "max_leaf_nodes": 30,
+    "min_samples_leaf": 176,
+    "l2_regularization": 1.0366341744197605
+  },
+  "ann_pytorch": {
+    "n_layers": 2,
+    "units": 64,
+    "dropout": 0.3754099739692762,
+    "lr": 0.004150722747284002,
+    "weight_decay": 0.0007206275889704884
+  }
+}

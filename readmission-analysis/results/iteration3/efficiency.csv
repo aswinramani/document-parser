@@ -1,0 +1,7 @@
+model,training_seconds,inference_ms_per_1000_rows,model_size_kb
+logistic_regression,0.1,0.012,1.0
+decision_tree,0.18,0.031,14.5
+random_forest,2.95,1.772,11404.6
+svm_rbf,0.47,131.129,949.0
+gradient_boosting,3.24,1.718,517.8
+ann_pytorch,10.14,0.078,29.1

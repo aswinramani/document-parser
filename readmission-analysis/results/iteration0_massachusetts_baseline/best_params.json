@@ -1,0 +1,24 @@
+{
+  "decision_tree": {
+    "max_depth": 8,
+    "min_samples_leaf": 78,
+    "ccp_alpha": 2.1187524339908764e-05
+  },
+  "random_forest": {
+    "n_estimators": 100,
+    "max_depth": 12,
+    "min_samples_leaf": 38,
+    "max_features": 0.5
+  },
+  "svm_rbf": {
+    "C": 5.0486479443861665,
+    "gamma": 0.006118347066559997
+  },
+  "ann_pytorch": {
+    "n_layers": 3,
+    "units": 128,
+    "dropout": 0.025978772551266793,
+    "lr": 0.0061684927141461695,
+    "weight_decay": 0.0008185867700193116
+  }
+}

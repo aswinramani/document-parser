@@ -1,0 +1,19 @@
+model,version,brier,brier_skill,ece
+logistic_regression,raw score,0.1824,-13.5906,0.3401
+logistic_regression,Platt,0.0124,0.0084,0.0062
+logistic_regression,isotonic,0.01227,0.0186,0.0016
+decision_tree,raw score,0.16299,-12.0382,0.2726
+decision_tree,Platt,0.01215,0.028,0.0029
+decision_tree,isotonic,0.01214,0.0292,0.0011
+random_forest,raw score,0.11161,-7.9281,0.2233
+random_forest,Platt,0.01212,0.0305,0.0014
+random_forest,isotonic,0.01217,0.0265,0.0011
+svm_rbf,raw score,,,
+svm_rbf,Platt,0.01228,0.0173,0.0035
+svm_rbf,isotonic,0.01222,0.0226,0.0012
+gradient_boosting,raw score,0.15044,-11.034,0.2722
+gradient_boosting,Platt,0.0121,0.0321,0.0015
+gradient_boosting,isotonic,0.0122,0.0243,0.0008
+ann_pytorch,raw score,0.17229,-12.7821,0.2874
+ann_pytorch,Platt,0.01217,0.0268,0.001
+ann_pytorch,isotonic,0.0122,0.0237,0.0006

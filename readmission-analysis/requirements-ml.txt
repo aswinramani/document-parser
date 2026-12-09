@@ -1,0 +1,9 @@
+# Readmission analysis (capstone). Unpinned on purpose for the first install;
+# after a working run, replace with the exact versions from `uv pip freeze`.
+polars
+numpy
+scikit-learn
+torch
+optuna
+matplotlib
+joblib
