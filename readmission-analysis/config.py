@@ -1,8 +1,8 @@
 """Shared paths, seeds and split settings for the readmission analysis.
 
-Raw Synthea data lives outside the repo (capstone-data/), so nothing large is
-committed. Override the batch with the CAPSTONE_BATCH environment variable,
-for example CAPSTONE_BATCH=output-v5.
+Raw Synthea data lives outside the repo (synthea-data/), so nothing large is
+committed. Override the batch with the READMISSION_BATCHES environment variable,
+for example READMISSION_BATCHES=output-v5.
 """
 
 import os
@@ -11,11 +11,11 @@ from pathlib import Path
 
 # readmission-analysis/ -> document-parser/ -> learning/
 HERE = Path(__file__).resolve().parent
-CAPSTONE_DATA = Path(os.environ.get("CAPSTONE_DATA", HERE.parents[1] / "capstone-data"))
+SYNTHEA_DATA = Path(os.environ.get("SYNTHEA_DATA", HERE.parents[1] / "synthea-data"))
 
 # Synthea batches to read, comma-separated. Default is Iteration 0 (Massachusetts only).
-# Iteration 1 uses: CAPSTONE_BATCHES=output-v6,output-ca,output-tx,output-wa
-BATCHES = os.environ.get("CAPSTONE_BATCHES", "output-v6").split(",")
+# Iteration 1 uses: READMISSION_BATCHES=output-v6,output-ca,output-tx,output-wa
+BATCHES = os.environ.get("READMISSION_BATCHES", "output-v6").split(",")
 STATE_OF_BATCH = {
     "output-v6": "Massachusetts",
     "output-ca": "California",
@@ -29,18 +29,18 @@ STATE_OF_BATCH = {
 
 
 def csv_dir(batch: str) -> Path:
-    return CAPSTONE_DATA / batch / "csv"
+    return SYNTHEA_DATA / batch / "csv"
 
 # Our own outputs.
-# CAPSTONE_RUN names an iteration (for example "iteration1"). Empty means Iteration 0.
-RUN = os.environ.get("CAPSTONE_RUN", "")
+# READMISSION_RUN names an iteration (for example "iteration1"). Empty means Iteration 0.
+RUN = os.environ.get("READMISSION_RUN", "")
 DATA_DIR = HERE / "data"  # admissions tables and test scores (not committed)
 ADMISSIONS_PATH = DATA_DIR / (f"admissions_{RUN}.csv" if RUN else "admissions.csv")
 SCORES_PATH = DATA_DIR / (f"test_scores_{RUN}.csv" if RUN else "test_scores.csv")
 MODELS_DIR = HERE / "models" / RUN  # trained models (not committed)
 RESULTS_DIR = HERE / "results" / RUN  # tables and figures used in the report (committed)
 
-# Reproducibility: same value as the Synthea run (README in capstone-data).
+# Reproducibility: same value as the Synthea run (README in synthea-data).
 SEED = 12345
 
 # Label definition (report section 3.4).
