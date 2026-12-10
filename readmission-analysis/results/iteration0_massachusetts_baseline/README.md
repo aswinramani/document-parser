@@ -2,7 +2,7 @@
 
 First complete, checked run of the pipeline. Kept unchanged as the reference point for later iterations; do not overwrite.
 
-- **Data:** Synthea v4.0.0, Massachusetts only, 30,000 patients requested, 34,486 written (`capstone-data/output-v6`), seed 12345, reference date 2026-11-29.
+- **Data:** Synthea v4.0.0, Massachusetts only, 30,000 patients requested, 34,486 written (`synthea-data/output-v6`), seed 12345, reference date 2026-11-29.
 - **Cohort:** 27,324 index admissions, 16,308 patients, 368 unplanned 30-day readmissions (1.3%). Planned stays (cancer-treatment cycles) excluded.
 - **Split (patient level, seed 12345):** train 10,436 patients / 17,478 admissions / 228 readmissions; validation 2,610 / 4,453 / 60; test 3,262 / 5,393 / 80.
 - **Models:** Logistic Regression (baseline), Decision Tree, Random Forest, RBF SVM, PyTorch ANN. Optuna on the validation split (PR-AUC objective), 30 / 12 / 10 / 15 trials. Threshold chosen on the validation set (maximum F1).

@@ -1,10 +1,10 @@
 # readmission-analysis
 
-Python analysis for the Hospital Readmission Prediction capstone (Track 2, Annexure-5B).
+Python analysis for the Hospital Readmission Prediction project.
 Predicts whether a patient is readmitted to hospital within 30 days of discharge.
 
 Data is **synthetic** (Synthea v4.0.0). No real patient data is used or stored here.
-The raw Synthea files live outside this repo in `../../capstone-data/` (see the README there for the exact generation command, seeds and jar checksum).
+The raw Synthea files live outside this repo in `../../synthea-data/` (see the README there for the exact generation command, seeds and jar checksum).
 
 This folder is not part of the Rust workspace.
 
@@ -31,9 +31,19 @@ uv pip install --python .venv/bin/python -r requirements-ml.txt
 | `08_compare_iterations.py` | Side-by-side tables of the iterations | `results/iteration_comparison.md` |
 | `09_calibration.py` | Are the scores probabilities? Platt and isotonic recalibration, out of fold by patient | `results/<run>/calibration_*.csv`, figure |
 
-Set `CAPSTONE_RUN` (for example `iteration3`) and `CAPSTONE_BATCHES` to run an iteration; see the report's Annexure C. `03` includes Gradient Boosting from Iteration 3 onward.
+Set `READMISSION_RUN` (for example `iteration3`) and `READMISSION_BATCHES` to run an iteration. `03` includes Gradient Boosting from Iteration 3 onward.
 
-`config.py` holds the paths, the seed (12345) and the split sizes. Use `CAPSTONE_BATCH=output-v5` to point at a different Synthea batch.
+`config.py` holds the paths, the seed (12345) and the split sizes. Settings, all optional:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `READMISSION_RUN` | empty (Iteration 0) | names the iteration; outputs go to `data/`, `models/<run>/` and `results/<run>/` |
+| `READMISSION_BATCHES` | `output-v6` (Massachusetts) | comma-separated Synthea batches to read, for example `output-v6,output-ca,output-tx,output-wa` |
+| `SYNTHEA_DATA` | `../../synthea-data` | folder that holds the Synthea batches |
+
+Unknown variable names are ignored without an error, so a typo silently falls back to the defaults.
+
+Results per iteration are in `results/iteration0_massachusetts_baseline/`, `results/iteration1/`, `results/iteration2/` and `results/iteration3/`; `results/iteration_comparison.md` compares them.
 
 ## Label (report section 3.4)
 

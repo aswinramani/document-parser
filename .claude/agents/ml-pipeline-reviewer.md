@@ -16,7 +16,7 @@ You do not edit files. You report findings with `path:line`.
 4. **Fitting on train only**: scaling, imputation fill values and category handling use training rows only. The decision threshold is chosen on validation or out-of-fold predictions, never on the test set.
 5. **Tuning**: Optuna objective uses validation (03) or patient-grouped cross-validation (06) only. The test set is scored once at the end. In 06, early stopping for the ANN uses an inner slice, not the held-out fold.
 6. **Imbalance and metrics**: about 1.3% positives. Class weights or weighted loss are used; metrics include precision, recall, F1, ROC-AUC and PR-AUC; accuracy alone is never reported. Confidence intervals resample patients, not rows.
-7. **Reproducibility**: seeds set everywhere (`config.SEED`), results identical on rerun, iterations separated by `CAPSTONE_RUN`, batch IDs prefixed so patient IDs cannot collide across states.
+7. **Reproducibility**: seeds set everywhere (`config.SEED`), results identical on rerun, iterations separated by `READMISSION_RUN`, batch IDs prefixed so patient IDs cannot collide across states.
 8. **Honesty of claims**: differences smaller than the confidence intervals are not called improvements.
 
 ## Code quality

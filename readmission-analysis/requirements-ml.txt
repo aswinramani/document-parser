@@ -1,4 +1,4 @@
-# Readmission analysis (capstone). Unpinned on purpose for the first install;
+# Readmission analysis. Unpinned on purpose for the first install;
 # after a working run, replace with the exact versions from `uv pip freeze`.
 polars
 numpy
@@ -7,3 +7,4 @@ torch
 optuna
 matplotlib
 joblib
+ 

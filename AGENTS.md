@@ -2,7 +2,7 @@ Rules for AI coding agents (and a quick orientation for humans) working in this 
 
 ## What this project is
 
-A streaming Rust parser for the Problems section (LOINC 11450-4) of C-CDA documents, crate `clinical-document-parser`. Current work: converting the parsed section to FHIR R4 `Condition` resources. Later: expose the parser to agents through an MCP server, then an HTTP API.
+A Rust parser for the Problems section (LOINC 11450-4) of C-CDA documents, crate `clinical-document-parser`, built on quick-xml (XML is read event by event; the whole result stays in memory). Already exposed to agents through an MCP server (`mcp-server/`, one tool: `parse_problems`). Current work: converting the parsed section to FHIR R4 `Condition` resources. Later: an HTTP API.
 
 ## Commands
 
@@ -20,7 +20,7 @@ Benchmark inputs are generated, not committed (`sample-documents/generated/` is 
 ## Layout
 
 ```
-src/parser/          streaming parser (quick-xml)
+src/parser/          parser (quick-xml)
 src/utils/           data model structs
 src/fhir/            FHIR R4: types (datatypes, condition), shared mapping helpers (mapping), Problems conversion (problems, not written yet)
 mcp-server/          separate workspace crate: exposes the parser to agents as MCP tools over stdio
@@ -32,7 +32,7 @@ tests/fhir/          integration tests for the FHIR types and mapping helpers
 sample-documents/    C-CDA fixtures; fhir/ holds expected FHIR JSON
 benches/ examples/   Criterion benchmark; soak, trace and profile drivers
 scripts/             Python sample generator
-readmission-analysis/  Python (Polars, scikit-learn, PyTorch): capstone readmission analysis on Synthea CSVs from ../capstone-data; not part of the Rust workspace
+readmission-analysis/  Python (Polars, scikit-learn, PyTorch): 30-day readmission analysis on Synthea CSVs from ../synthea-data; not part of the Rust workspace. Settings via READMISSION_RUN, READMISSION_BATCHES, SYNTHEA_DATA (see its README)
 .github/workflows/   CI
 ```
 
