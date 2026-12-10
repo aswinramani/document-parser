@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796923554607,
+  "lastUpdate": 1796924008788,
   "repoUrl": "https://github.com/aswinramani/document-parser",
   "entries": {
     "Parse benchmarks (ubuntu-latest runner)": [
@@ -959,6 +959,102 @@ window.BENCHMARK_DATA = {
             "name": "parse/big_50mb/memory",
             "value": 170567634,
             "range": "± 1367100",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "aswinramani5@gmail.com",
+            "name": "Aswin Ramani",
+            "username": "aswinramani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "82b1ac56bd4aba8f8d17b166184fa2761b24457d",
+          "message": "day39: update docs (#61)",
+          "timestamp": "2026-12-10T22:59:21+05:30",
+          "tree_id": "faaead592ec543e385c86f67bf7e951544cfa165",
+          "url": "https://github.com/aswinramani/document-parser/commit/82b1ac56bd4aba8f8d17b166184fa2761b24457d"
+        },
+        "date": 1796924008216,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "parse/normal_100kb/path",
+            "value": 446678,
+            "range": "± 4430",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_100kb/memory",
+            "value": 405320,
+            "range": "± 3125",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/path",
+            "value": 4224771,
+            "range": "± 232308",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/memory",
+            "value": 3792457,
+            "range": "± 121066",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/path",
+            "value": 21203425,
+            "range": "± 234264",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/memory",
+            "value": 20074151,
+            "range": "± 980702",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/path",
+            "value": 46547274,
+            "range": "± 1432053",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/memory",
+            "value": 42562808,
+            "range": "± 1872407",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/path",
+            "value": 115875810,
+            "range": "± 3799217",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/memory",
+            "value": 106421447,
+            "range": "± 5177454",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/path",
+            "value": 233067271,
+            "range": "± 3681370",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/memory",
+            "value": 213782377,
+            "range": "± 4770623",
             "unit": "ns/iter"
           }
         ]
