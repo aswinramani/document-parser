@@ -25,7 +25,7 @@ src/utils/           data model structs
 src/fhir/            FHIR R4: types (datatypes, condition), shared mapping helpers (mapping), Problems conversion (problems, not written yet)
 mcp-server/          separate workspace crate: exposes the parser to agents as MCP tools over stdio
 .mcp.json            registers the MCP server with Claude Code (build the binary first)
-.claude/agents/      review agents (rust-reviewer, fhir-mapping-verifier, ml-pipeline-reviewer, report-fact-checker, originality-checker); all read-only
+.claude/agents/      review agents (rust-reviewer, rust-idioms-reviewer, fhir-mapping-verifier, ml-pipeline-reviewer, report-fact-checker, originality-checker); all read-only
 .claude/commands/    /check runs the definition of done (settings.local.json is personal and not committed)
 tests/problems/      integration tests for the parser
 tests/fhir/          integration tests for the FHIR types and mapping helpers
@@ -78,6 +78,20 @@ The repo owner writes all Rust by hand. This is how they learn the language, so 
 2. `cargo clippy --workspace --all-targets` is clean.
 3. If the parser's hot path changed, run `cargo bench --bench parse` before and after and report the difference.
 4. README or docs updated if behaviour or commands changed.
+
+## Review agents
+
+The agents in `.claude/agents/` are read-only reviewers. They never run on their own: no hook, git hook or CI job starts them. Ask for one by name ("run rust-idioms-reviewer on src/fhir"), or Claude may pick one from its `description`. `/check` runs the definition of done and does not call any agent.
+
+| Agent | Run it | Covers |
+|---|---|---|
+| `rust-reviewer` | After `.rs` changes, before a commit | AGENTS.md rules, correctness, hostile-input robustness, test gaps |
+| `rust-idioms-reviewer` | Together with `rust-reviewer` | Ownership, borrowing, allocation and speed, type design, error design, idiom; explains the principle behind each finding |
+| `fhir-mapping-verifier` | Before a mapping is added to `src/fhir/` | OID, status and code maps checked against named sources |
+| `ml-pipeline-reviewer` | After changes to label, features, split or evaluation | Leakage, split errors, tuning on test, reproducibility |
+| `report-fact-checker`, `originality-checker` | Before the report is final | Numbers and claims against results; copied or uncited text |
+
+Usual loop for a Rust step: owner writes it, runs `/check`, then asks for `rust-reviewer` and `rust-idioms-reviewer`. Agents report findings and suggest tests; the owner makes the changes.
 
 ## Plans
 
