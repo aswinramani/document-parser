@@ -1,4 +1,5 @@
 use super::datatypes::{CodeableConcept, Coding};
+use crate::utils::common_structs::Code;
 
 // OID -> FHIR system URI pairs, each checked against an official source:
 // hl7.org/fhir/R4/terminologies-systems.html, hl7.org/fhir/R4/icd.html,
@@ -40,4 +41,52 @@ pub fn clinical_status_from_act_status(status_code: &str) -> Option<CodeableConc
         }],
         text: None,
     })
+}
+
+// Decision in docs/fhir-verified-sources.md ("Coding and CodeableConcept"):
+// Coding.system is 0..1 in FHIR R4, so a code without a codeSystem keeps its
+// code and display and simply has no system. The system is never guessed.
+pub fn code_to_codeable_concept(code: &Code) -> Option<CodeableConcept> {
+    let mut coding = Vec::new();
+    coding.extend(build_coding(
+        code.code.as_deref(),
+        code.display_name.as_deref(),
+        code.code_system.as_deref(),
+    ));
+    for translation in &code.translations {
+        coding.extend(build_coding(
+            translation.code.as_deref(),
+            translation.display_name.as_deref(),
+            translation.code_system.as_deref(),
+        ));
+    }
+
+    // text: the primary display, or else the first translation display.
+    let text = non_empty(code.display_name.as_deref())
+        .or_else(|| {
+            code.translations
+                .iter()
+                .find_map(|t| non_empty(t.display_name.as_deref()))
+        })
+        .map(str::to_string);
+    if coding.is_empty() && text.is_none() {
+        return None;
+    }
+    Some(CodeableConcept { coding, text })
+}
+
+// A Coding needs a code; without one (for example a nullFlavor) there is nothing to emit.
+fn build_coding(code: Option<&str>, display: Option<&str>, system: Option<&str>) -> Option<Coding> {
+    let code = non_empty(code)?;
+    Some(Coding {
+        system: non_empty(system).map(oid_to_uri),
+        code: Some(code.to_string()),
+        display: non_empty(display).map(str::to_string),
+    })
+}
+
+// FHIR JSON never allows empty strings, and pretty-printed XML can leave stray
+// whitespace around values, so trim and treat a blank attribute as absent.
+fn non_empty(value: Option<&str>) -> Option<&str> {
+    value.map(str::trim).filter(|v| !v.is_empty())
 }
