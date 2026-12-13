@@ -11,6 +11,7 @@ Start by reading `AGENTS.md` at the repo root. Its rules are the review criteria
 ## What to check
 
 1. **Correctness**: logic errors, off-by-one in date handling, panics (`unwrap`, indexing) on untrusted input, silent data loss (an `Option` dropped where a value should be kept).
+   - **Hostile input**: the XML is untrusted medical data. Check string slicing on non-char boundaries (`&s[0..4]` is safe only after an ASCII check), arithmetic overflow, unbounded recursion on deeply nested elements (`entryRelationship` inside `entryRelationship`), and unbounded memory growth from huge or repeated elements. Confirm there is no `unsafe`. For each risk, give a concrete input that would trigger it and suggest a test using the `malformed/` fixtures style.
 2. **Repo rules** (from AGENTS.md):
    - FHIR is R4 only. serde uses `rename_all = "camelCase"` and `skip_serializing_if = "Option::is_none"`. A struct means "all of these fields", an enum means "one of these" (for example `onset[x]`).
    - Errors use `thiserror`.

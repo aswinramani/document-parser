@@ -87,7 +87,7 @@ Known gap: tool failures currently come back as ordinary text instead of MCP too
 [`AGENTS.md`](AGENTS.md) has the rules. The main one: the owner writes all Rust by hand, so agents review and explain Rust code but do not edit `.rs` files.
 
 `.claude/` contains:
-- **agents** (all read-only): `rust-reviewer`, `fhir-mapping-verifier`, `ml-pipeline-reviewer`, `report-fact-checker`, `originality-checker`
+- **agents** (all read-only): `rust-reviewer`, `rust-idioms-reviewer`, `fhir-mapping-verifier`, `ml-pipeline-reviewer`, `report-fact-checker`, `originality-checker`
 - **`/check`**: runs the definition of done (Rust tests, clippy, and the Python compile and lint checks) and reports the results
 
 `.claude/settings.local.json` holds personal settings and is not committed.
