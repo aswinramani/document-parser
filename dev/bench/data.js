@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797150163588,
+  "lastUpdate": 1797152368593,
   "repoUrl": "https://github.com/aswinramani/document-parser",
   "entries": {
     "Parse benchmarks (ubuntu-latest runner)": [
@@ -1151,6 +1151,102 @@ window.BENCHMARK_DATA = {
             "name": "parse/big_50mb/memory",
             "value": 171222625,
             "range": "± 3189707",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0b67d5a09a93d8c546de08470351d7017012f3f4",
+          "message": "build(deps): bump cryptography from 50.0.2 to 51.0.1 in /scripts (#63)\n\nBumps [cryptography](https://github.com/pyca/cryptography) from 50.0.2 to 51.0.1.\n- [Changelog](https://github.com/pyca/cryptography/blob/main/CHANGELOG.rst)\n- [Commits](https://github.com/pyca/cryptography/compare/50.0.2...51.0.1)\n\n---\nupdated-dependencies:\n- dependency-name: cryptography\n  dependency-version: 51.0.1\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-13T14:25:43+05:30",
+          "tree_id": "27b045c92b911da502fa4c81aef0d74f32a1337c",
+          "url": "https://github.com/aswinramani/document-parser/commit/0b67d5a09a93d8c546de08470351d7017012f3f4"
+        },
+        "date": 1797152368060,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "parse/normal_100kb/path",
+            "value": 346785,
+            "range": "± 2323",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_100kb/memory",
+            "value": 318207,
+            "range": "± 2274",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/path",
+            "value": 3258452,
+            "range": "± 19164",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/memory",
+            "value": 2991978,
+            "range": "± 15829",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/path",
+            "value": 16466926,
+            "range": "± 164205",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/memory",
+            "value": 15147562,
+            "range": "± 109732",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/path",
+            "value": 35429134,
+            "range": "± 1111982",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/memory",
+            "value": 31070717,
+            "range": "± 317064",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/path",
+            "value": 91062860,
+            "range": "± 880966",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/memory",
+            "value": 83803559,
+            "range": "± 2452952",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/path",
+            "value": 186039812,
+            "range": "± 1546276",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/memory",
+            "value": 171189368,
+            "range": "± 1573728",
             "unit": "ns/iter"
           }
         ]
