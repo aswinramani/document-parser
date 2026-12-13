@@ -84,7 +84,7 @@ Known gap: tool failures currently come back as ordinary text instead of MCP too
 
 ## Working with AI agents
 
-[`AGENTS.md`](AGENTS.md) has the rules. The main one: the owner writes all Rust by hand, so agents review and explain Rust code but do not edit `.rs` files.
+[`AGENTS.md`](AGENTS.md) has the rules. The main one: the owner writes Rust by hand to learn the language. Agents show, explain and review Rust code, and edit `.rs` files only when the owner asks, one small step at a time. The owner decides when to run the review agents.
 
 `.claude/` contains:
 - **agents** (all read-only): `rust-reviewer`, `rust-idioms-reviewer`, `fhir-mapping-verifier`, `ml-pipeline-reviewer`, `report-fact-checker`, `originality-checker`

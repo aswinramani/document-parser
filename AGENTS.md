@@ -32,18 +32,19 @@ tests/fhir/          integration tests for the FHIR types and mapping helpers
 sample-documents/    C-CDA fixtures; fhir/ holds expected FHIR JSON
 benches/ examples/   Criterion benchmark; soak, trace and profile drivers
 scripts/             Python sample generator
+docs/                fhir-verified-sources.md: log of mappings and FHIR rules already checked against named sources
 readmission-analysis/  Python (Polars, scikit-learn, PyTorch): 30-day readmission analysis on Synthea CSVs from ../synthea-data; not part of the Rust workspace. Settings via READMISSION_RUN, READMISSION_BATCHES, SYNTHEA_DATA (see its README)
 .github/workflows/   CI
 ```
 
 ## Who writes what (most important rule)
 
-The repo owner writes all Rust by hand. This is how they learn the language, so it is not negotiable by default.
+The repo owner writes Rust by hand to learn the language. By default agents show code and explain it. The owner can ask an agent to write it instead.
 
-- **Do not create or edit `.rs` files** (src, tests, benches, examples) unless the owner explicitly asks for that specific change. A permission applies to that one change only, not to later ones.
-- Instead, show code in the chat, explain it, review the owner's code, find bugs, and suggest tests.
+- **Do not create or edit `.rs` files** (src, tests, benches, examples) unless the owner asks for it. When the owner asks, an agent may write or edit any `.rs` file in the repo for what was asked. Without such a request, show code in the chat, explain it, review the owner's code, find bugs, and suggest tests.
+- When an agent writes Rust, it explains each non-obvious choice (ownership, borrowing, error handling) so the owner still learns from it.
 - **You may write** Markdown, JSON and XML fixtures, YAML workflows, Python under `scripts/`, and config files, when asked.
-- Work in **one small step at a time**. Give one step, wait for the owner to run it, then continue.
+- Work in **one small step at a time**. Do one step, wait for the owner to run it, then continue. The owner decides when to run the review agents; do not start them unprompted.
 - **Do not commit, push, merge or force-push.** The owner makes all commits.
 
 ## Safety
@@ -61,7 +62,7 @@ The repo owner writes all Rust by hand. This is how they learn the language, so 
 - Every bug fix gets a test that fails without the fix.
 - Fixtures live under `sample-documents/`. FHIR golden tests compare serialised JSON as `serde_json::Value`, not as strings.
 - Integration tests live in `tests/<area>/main.rs`, which declares one module per topic. Cargo finds the directory by itself, with no `Cargo.toml` entry. A bare file directly in a `tests/` subfolder without a `main.rs` is not run.
-- **Code-system mappings** (OID to URI, status and code maps) go into code only after being checked against a named source: the HL7 FHIR R4 pages, the C-CDA on FHIR guide, or the code system's owner. Name the source in a comment. If a pair cannot be verified, leave it out. The `urn:oid:<oid>` fallback in `oid_to_uri` is our own assumption, not a rule from the spec.
+- **Code-system mappings** (OID to URI, status and code maps) go into code only after being checked against a named source: the HL7 FHIR R4 pages, the C-CDA on FHIR guide, or the code system's owner. Name the source in a comment. If a pair cannot be verified, leave it out. `docs/fhir-verified-sources.md` records what has been checked; read it before verifying again and add new results to it. The `urn:oid:<oid>` fallback in `oid_to_uri` is our own assumption, not a rule from the spec.
 
 ## MCP server rules (`mcp-server/`)
 

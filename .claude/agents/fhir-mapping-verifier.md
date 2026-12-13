@@ -10,6 +10,7 @@ The repo rule (AGENTS.md): a mapping goes into code only after being checked aga
 
 ## Procedure
 
+0. Read `docs/fhir-verified-sources.md`. Skip a fresh fetch for a row already **verified** unless the caller asks to recheck. You do not edit it: end your report with proposed new or changed rows in the same table format.
 1. Read `src/fhir/mapping.rs` and any other file the caller names. List every mapping: OID to URI, ActStatus to Condition clinical status, section LOINC codes, date handling rules.
 2. For each one, find the primary source (HL7 FHIR R4 `terminologies-systems` page, the FHIR `condition-clinical` value set, the C-CDA on FHIR guide, the LOINC or SNOMED owner's page). Fetch it; do not rely on memory.
 3. Compare. Report one of: **verified** (quote the source line and URL), **wrong** (what the source says instead), **unverifiable** (no primary source found), or **assumption** (a project choice, such as the `urn:oid` fallback).
