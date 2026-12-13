@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797152728980,
+  "lastUpdate": 1797153162214,
   "repoUrl": "https://github.com/aswinramani/document-parser",
   "entries": {
     "Parse benchmarks (ubuntu-latest runner)": [
@@ -1343,6 +1343,102 @@ window.BENCHMARK_DATA = {
             "name": "parse/big_50mb/memory",
             "value": 123689607,
             "range": "± 7728812",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6de8afc86ec6a01b5ea6667c47db2197db5f7cb0",
+          "message": "build(deps): bump rmcp from 3.12.0 to 3.13.0 (#65)\n\nBumps [rmcp](https://github.com/modelcontextprotocol/rust-sdk) from 3.12.0 to 3.13.0.\n- [Release notes](https://github.com/modelcontextprotocol/rust-sdk/releases)\n- [Changelog](https://github.com/modelcontextprotocol/rust-sdk/blob/main/release-plz.toml)\n- [Commits](https://github.com/modelcontextprotocol/rust-sdk/compare/rmcp-v3.12.0...rmcp-v3.13.0)\n\n---\nupdated-dependencies:\n- dependency-name: rmcp\n  dependency-version: 3.13.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-13T14:39:09+05:30",
+          "tree_id": "b63e3348ecbda2940e9b20e478c03e2e96d094bb",
+          "url": "https://github.com/aswinramani/document-parser/commit/6de8afc86ec6a01b5ea6667c47db2197db5f7cb0"
+        },
+        "date": 1797153161704,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "parse/normal_100kb/path",
+            "value": 350490,
+            "range": "± 1679",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_100kb/memory",
+            "value": 324561,
+            "range": "± 1499",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/path",
+            "value": 3267755,
+            "range": "± 39143",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/memory",
+            "value": 3007569,
+            "range": "± 16147",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/path",
+            "value": 16352350,
+            "range": "± 73178",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/memory",
+            "value": 15125269,
+            "range": "± 67326",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/path",
+            "value": 35824594,
+            "range": "± 1320619",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/memory",
+            "value": 32517108,
+            "range": "± 363583",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/path",
+            "value": 91175860,
+            "range": "± 926952",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/memory",
+            "value": 85793323,
+            "range": "± 3001806",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/path",
+            "value": 184031048,
+            "range": "± 1240078",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/memory",
+            "value": 170744082,
+            "range": "± 665754",
             "unit": "ns/iter"
           }
         ]
