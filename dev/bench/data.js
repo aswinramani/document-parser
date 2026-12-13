@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797153162214,
+  "lastUpdate": 1797182340825,
   "repoUrl": "https://github.com/aswinramani/document-parser",
   "entries": {
     "Parse benchmarks (ubuntu-latest runner)": [
@@ -1439,6 +1439,102 @@ window.BENCHMARK_DATA = {
             "name": "parse/big_50mb/memory",
             "value": 170744082,
             "range": "± 665754",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "aswinramani5@gmail.com",
+            "name": "Aswin Ramani",
+            "username": "aswinramani"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b48b22fb3c849fd18e87f844f91c63063499caa4",
+          "message": "day40: add idiom agent and update documentation (#66)",
+          "timestamp": "2026-12-13T22:45:25+05:30",
+          "tree_id": "6fa545fd2ae3a938e4468ed48ea0a46c12afa6be",
+          "url": "https://github.com/aswinramani/document-parser/commit/b48b22fb3c849fd18e87f844f91c63063499caa4"
+        },
+        "date": 1797182340456,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "parse/normal_100kb/path",
+            "value": 324966,
+            "range": "± 10051",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_100kb/memory",
+            "value": 310319,
+            "range": "± 2357",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/path",
+            "value": 3113195,
+            "range": "± 26366",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/memory",
+            "value": 2885518,
+            "range": "± 92214",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/path",
+            "value": 16704985,
+            "range": "± 327480",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/memory",
+            "value": 16991619,
+            "range": "± 692037",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/path",
+            "value": 35180646,
+            "range": "± 1356122",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/memory",
+            "value": 36466383,
+            "range": "± 765969",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/path",
+            "value": 88746341,
+            "range": "± 2555393",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/memory",
+            "value": 93058089,
+            "range": "± 1939368",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/path",
+            "value": 177611258,
+            "range": "± 4259734",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/memory",
+            "value": 185927842,
+            "range": "± 3089124",
             "unit": "ns/iter"
           }
         ]
