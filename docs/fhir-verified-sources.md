@@ -62,6 +62,31 @@ Code: `hl7_time_to_fhir` in `src/fhir/mapping.rs`. Source: https://hl7.org/fhir/
 | 4, 6 and 8 digit HL7 values map to the three date forms | verified |
 | Values with a time (12 or 14+ digits) return `None` | unverifiable as intended behaviour: conformant but loses data |
 
+Rechecked 2026-12-15 against https://hl7.org/fhir/R4/datatypes.html ("Datatypes - FHIR v4.0.1"). The fetch tool truncated the page at about 40,000 of 390,000 characters, but the primitive types table was in the part read. Quotes are the tool's output.
+
+| Rule for `dateTime` | Source wording | Verdict |
+|---|---|---|
+| Seconds are required when a time is present; zero-filled is allowed | "Seconds must be provided due to schema type constraints but may be zero-filled" | verified |
+| A time zone is required when a time is present | "If hours and minutes are specified, a time zone SHALL be populated." | verified |
+| Offset is `Z` or `+hh:mm` / `-hh:mm`, hours 00 to 13 with any minutes 00 to 59, or exactly 14:00 | regex fragment `(Z\|(\+\|-)((0[0-9]\|1[0-3]):[0-5][0-9]\|14:00))`; `+00:00` is allowed by the regex, the prose does not mention it | verified (regex) |
+| Fractional seconds: a dot and one or more digits, no maximum | regex fragment `(\.[0-9]+)` | verified (regex) |
+| Seconds may be 60 (leap second) | "Leap second are allowed in the datetime, instant and time types." | verified |
+| The time `24:00` is not allowed | "The time "24:00" is not allowed." | verified |
+| Dates must be real dates | "Dates SHALL be valid dates." The regexes are "informative, not normative" and "may allow a broader set of values than are actually valid (e.g. leap years)", so our own calendar check is needed | verified |
+| A `date` carries no time zone | for the `date` type: "There SHALL be no time zone". For `dateTime` the regex allows a zone only after a time | verified for `date`; for `dateTime` inferred from the regex |
+
+**Not found in any HL7 page read (2026-12-15):**
+
+- Any rule for converting a CDA `TS` to a FHIR `dateTime`. The R4 mappings page only lists `dateTime` against RIM `TS` (https://hl7.org/fhir/R4/datatypes-mappings.html). The C-CDA on FHIR build page was an empty placeholder, and `https://hl7.org/fhir/R4/cda.html` returned 404.
+- What C-CDA requires about a time zone offset on a `TS`.
+- What a converter should do with a `TS` that has a time but no offset, or an offset but only date precision.
+
+**Therefore these are project choices (assumption), not spec rules:**
+
+- A `TS` with a time but no offset becomes the date only. The spec forbids a time without a zone, and nothing found says which zone to assume, so we do not invent one.
+- A `TS` with an offset but only date precision becomes the date, and the offset is dropped.
+- A `TS` with hours only, or hours and minutes, is zero-filled to `hh:mm:ss`. The spec explicitly allows zero-filled seconds; minutes are not mentioned, so zero-filling them is our choice.
+
 Known gaps in the current code (from the check, not yet fixed):
 
 - A value with a time zone offset, such as `20200101120000-0500`, returns `None` because of the all-digits check.
@@ -121,4 +146,5 @@ The example resource with a coding that has no system was checked against all of
 2. Add source comments to `clinical_status_from_act_status` and `hl7_time_to_fhir`, pointing to the rows above.
 3. Fetch the CF-ProblemStatus ConceptMap before adding Problem Status observation mappings.
 4. Add `subject` to the `Condition` type (required in R4).
-5. Decide the date policy for values with a time and a zone offset, and add a month and day range check.
+5. Rewrite `hl7_time_to_fhir` for times, offsets and a calendar check (owner decided on 2026-12-15 to handle all forms; the policy choices are listed under Dates).
+6. Find a primary source for the C-CDA time zone requirement (C-CDA R2.1 or CDA R2 specification). Until then the no-offset fallback stays an assumption.

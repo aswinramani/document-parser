@@ -1,6 +1,6 @@
 use super::condition::Condition;
 use super::mapping::{clinical_status_from_act_status, code_to_codeable_concept, hl7_time_to_fhir};
-use crate::utils::clinical_sections::{ActBody, ClinicalStatement, Entry, Observation};
+use crate::utils::clinical_sections::{ActBody, ClinicalStatement, Entry, Observation, Section};
 use crate::utils::common_structs::{TimePoint, ValueContent};
 
 // Step 1 of condition_from_entry: reach the act's body.
@@ -58,6 +58,13 @@ pub fn condition_from_entry(entry: &Entry) -> Option<Condition> {
         code: Some(code),
         onset_date_time,
     })
+}
+
+// Step 4: every entry that yields a Condition, in document order.
+// `filter_map` is map + drop the Nones in one pass; `collect` builds the Vec.
+// Entries that cannot become a Condition are skipped, not reported.
+pub fn conditions_from_section(section: &Section) -> Vec<Condition> {
+    section.entries.iter().filter_map(condition_from_entry).collect()
 }
 
 #[cfg(test)]
