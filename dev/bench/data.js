@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797273079183,
+  "lastUpdate": 1797274945780,
   "repoUrl": "https://github.com/aswinramani/document-parser",
   "entries": {
     "Parse benchmarks (ubuntu-latest runner)": [
@@ -1727,6 +1727,102 @@ window.BENCHMARK_DATA = {
             "name": "parse/big_50mb/memory",
             "value": 161026754,
             "range": "± 2957030",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "aswinramani5@gmail.com",
+            "name": "Aswin Ramani",
+            "username": "aswinramani"
+          },
+          "committer": {
+            "email": "aswinramani5@gmail.com",
+            "name": "Aswin Ramani",
+            "username": "aswinramani"
+          },
+          "distinct": true,
+          "id": "f581dcdd496ea0bc5d17c0d6530a4d79ba7f3b79",
+          "message": "day 41: update handling hl7 time formats and add problems section tests",
+          "timestamp": "2026-12-15T00:28:27+05:30",
+          "tree_id": "8213b2f5c4136f7433682da8a00a7302198fe431",
+          "url": "https://github.com/aswinramani/document-parser/commit/f581dcdd496ea0bc5d17c0d6530a4d79ba7f3b79"
+        },
+        "date": 1797274945091,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "parse/normal_100kb/path",
+            "value": 290246,
+            "range": "± 2962",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_100kb/memory",
+            "value": 284320,
+            "range": "± 1230",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/path",
+            "value": 2839930,
+            "range": "± 100298",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/normal_1mb/memory",
+            "value": 2664751,
+            "range": "± 17299",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/path",
+            "value": 14081962,
+            "range": "± 108180",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_5mb/memory",
+            "value": 13197218,
+            "range": "± 376998",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/path",
+            "value": 28721527,
+            "range": "± 683772",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/medium_10mb/memory",
+            "value": 29622919,
+            "range": "± 1245485",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/path",
+            "value": 78915860,
+            "range": "± 401658",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_25mb/memory",
+            "value": 79819847,
+            "range": "± 673538",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/path",
+            "value": 158124019,
+            "range": "± 993632",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse/big_50mb/memory",
+            "value": 159855204,
+            "range": "± 966350",
             "unit": "ns/iter"
           }
         ]
