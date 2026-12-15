@@ -144,14 +144,27 @@ pub fn clinical_status_from_act_status(status_code: &str) -> Option<CodeableConc
         "completed" | "aborted" | "suspended" => "inactive",
         _ => return None,
     };
-    Some(CodeableConcept {
+    Some(clinical_status(code))
+}
+
+// Used when the problem observation has an end date. FHIR R4 invariant con-4
+// requires inactive, resolved or remission then, and the C-CDA on FHIR guide
+// makes the observation win over the act status (docs/fhir-verified-sources.md,
+// "Condition clinical status"). `inactive` is the generic choice: resolved and
+// remission need the Problem Status observation, which is not mapped yet.
+pub fn inactive_clinical_status() -> CodeableConcept {
+    clinical_status("inactive")
+}
+
+fn clinical_status(code: &str) -> CodeableConcept {
+    CodeableConcept {
         coding: vec![Coding {
             system: Some("http://terminology.hl7.org/CodeSystem/condition-clinical".to_string()),
             code: Some(code.to_string()),
             display: None,
         }],
         text: None,
-    })
+    }
 }
 
 // Decision in docs/fhir-verified-sources.md ("Coding and CodeableConcept"):

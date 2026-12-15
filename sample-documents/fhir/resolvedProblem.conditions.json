@@ -29,6 +29,7 @@
       ],
       "text": "Acute pharyngitis"
     },
-    "onsetDateTime": "2014-04-02"
+    "onsetDateTime": "2014-04-02",
+    "abatementDateTime": "2014-04-05T23:59:59-05:00"
   }
 ]

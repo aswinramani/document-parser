@@ -51,6 +51,13 @@ Rules from https://hl7.org/fhir/us/ccda/en/CF-problems.html (2026-12-13):
 - The Problem Observation `value` is the diagnosis (`Condition.code`); it does not drive `clinicalStatus`.
 - **Not yet verified:** the Problem Status observation map (ConceptMap CF-ProblemStatus). A search result listed six SNOMED pairs (55561003 active, 73425007 inactive, 413322009 resolved, 277022003 remission, 263855007 relapse, 246455001 recurrence). That was snippet text only. **Do not put these in code until the ConceptMap itself is fetched.**
 
+**Project decisions (owner, 2026-12-15), built on the rules above:**
+
+- A concern act can hold several problems. Every `SUBJ` entry relationship of the act that holds an observation gives one Condition, in document order; nested relationships inside an observation (age at onset, problem status) are not problems.
+- `onsetDateTime` comes from the observation's `effectiveTime/low`, and `abatementDateTime` from its `effectiveTime/high`. The act's own `effectiveTime` is when the concern was authored and is not used.
+- If the observation has an end (`high` with a value, or `high` with `nullFlavor="UNK"`), `clinicalStatus` becomes `inactive` whatever the act says, because R4 con-4 forbids an active Condition with an abatement and the C-CDA on FHIR guide lets the observation win. `inactive` is chosen because `resolved` and `remission` need the Problem Status observation, which is not mapped yet. Any other `high` null flavor (such as `NA`) and a bare `<high/>` do not end the problem.
+- A Condition is emitted when the observation gives a code, an onset or an abatement. A text-only code is kept (valid R4). The act status alone does not make a Condition.
+
 ## Dates
 
 Code: `hl7_time_to_fhir` in `src/fhir/mapping.rs`. Source: https://hl7.org/fhir/R4/datatypes.html#dateTime (2026-12-13).

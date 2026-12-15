@@ -22,7 +22,7 @@ Benchmark inputs are generated, not committed (`sample-documents/generated/` is 
 ```
 src/parser/          parser (quick-xml)
 src/utils/           data model structs
-src/fhir/            FHIR R4: types (datatypes, condition), shared mapping helpers (mapping), Problems conversion (problems, not written yet)
+src/fhir/            FHIR R4: types (datatypes, condition), shared mapping helpers (mapping), Problems conversion (problems: one Condition per SUBJ problem observation)
 mcp-server/          separate workspace crate: exposes the parser to agents as MCP tools over stdio
 .mcp.json            registers the MCP server with Claude Code (build the binary first)
 .claude/agents/      review agents (rust-reviewer, rust-idioms-reviewer, fhir-mapping-verifier, ml-pipeline-reviewer, report-fact-checker, originality-checker); all read-only

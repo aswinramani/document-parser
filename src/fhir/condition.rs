@@ -12,4 +12,6 @@ pub struct Condition {
     pub code: Option<CodeableConcept>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub onset_date_time: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub abatement_date_time: Option<String>,
 }

@@ -24,6 +24,7 @@ fn condition_matches_the_active_problem_fixture() {
             text: Some("Community acquired pneumonia".to_string()),
         }),
         onset_date_time: Some("2014-02-27".to_string()),
+        abatement_date_time: None,
     };
 
     let raw = fs::read_to_string("sample-documents/fhir/activeProblem.conditions.json").unwrap();
